@@ -17,6 +17,9 @@
         <a href="{% url 'bienvenido' %}" class="h-full px-6 flex items-center hover:cursor-pointer hover:bg-stone-700 transition-color">Inicio</a>
         <a href="{% url 'clima' %}" class="h-full px-6 flex items-center hover:cursor-pointer hover:bg-stone-700 transition-color">Clima</a>
         <a href="{% url 'crear_clima' %}" class="h-full px-6 flex items-center hover:cursor-pointer hover:bg-stone-700 transition-color">Crear Clima</a>
+        {% if user.is_authenticated %}
+        <a href="{% url 'mi_perfil' %}" class="h-full px-6 flex items-center hover:cursor-pointer hover:bg-stone-700 transition-color">Mi Perfil</a>
+        {% endif %}
     </nav>
 
     {% block body %}

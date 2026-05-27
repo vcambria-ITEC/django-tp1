@@ -1,9 +1,10 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
 
 from .models import Clima, Ciudad
-from .forms import ClimaForm
+from .forms import ClimaForm, FotoPerfilForm
 
 def bienvenida(request):
     return render(request, 'practico1/index.html')
@@ -62,3 +63,18 @@ def register(request):
     else:
         form = UserCreationForm()
     return render(request, 'registration/register.html', {"form":form})
+
+@login_required 
+def mi_perfil(request):
+    if request.method == 'POST':
+        # Pasamos request.FILES para la imagen y el instance para no crear un usuario nuevo
+        form = FotoPerfilForm(request.POST, request.FILES, instance=request.user)
+        
+        if form.is_valid():
+            form.save()
+            return redirect('mi_perfil')
+    else:
+        # Formulario pre-cargado con el usuario actual
+        form = FotoPerfilForm(instance=request.user)
+        
+    return render(request, 'perfil/mi_perfil.html', {'form': form})
