@@ -13,7 +13,7 @@ Clima
 <main class="w-full flex flex-col items-center justify-start py-4">
     <h2 class="text-4xl text-zinc-200 font-semibold pb-8">Registros de Clima</h2>
 
-    <table class="table-auto bg-zinc-600 border-collapse border border-stone-500">
+    <table class="table-auto bg-zinc-700 border-collapse border border-stone-500">
         <thead>
             <tr>
                 <th class="border border-stone-300 py-2 px-4">Ciudad</th>
@@ -25,7 +25,12 @@ Clima
         <tbody>
             {% for c in climas %}
             <tr>
-                <td class="border border-stone-300 py-2 px-4">{{ c.ciudad.nombre_ciudad }}</td>
+                <td class="border border-stone-300 py-2 px-4">
+                    <div class="flex gap-2 justify-center items-center">
+                        <img src="{{ c.ciudad.provincia.pais.bandera_url }}" alt="{{ c.ciudad.provincia.pais.nombre }}" class="w-8 h-5">
+                        {{ c.ciudad.nombre }}
+                    </div>
+                </td>
                 <td class="border border-stone-300 py-2 px-4">{{ c.fecha_y_hora|date:"d/m/Y H:i" }}</td>
                 <td class="border border-stone-300 py-2 px-4">{{ c.temperatura }}°C</td>
                 <td class="border border-stone-300 py-2 px-4 text-center">
