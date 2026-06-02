@@ -19,6 +19,21 @@
         <a href="{% url 'crear_clima' %}" class="h-full px-6 flex items-center hover:cursor-pointer hover:bg-stone-700 transition-color">Crear Clima</a>
         {% if user.is_authenticated %}
         <a href="{% url 'mi_perfil' %}" class="h-full px-6 flex items-center hover:cursor-pointer hover:bg-stone-700 transition-color">Mi Perfil</a>
+            <form action="{% url 'logout' %}" method="post" class="h-full ml-auto flex p-2 bg-red-800 
+                    hover:bg-red-600 transition-colors">
+                {% csrf_token %}
+                <button href="{% url 'logout' %}"
+                    class="flex-1 flex justify-center items-center px-4 py-2 text-slate-200 font-semibold">
+                    Cerrar Sesión
+                </button>
+            </form>
+            {% else %}
+            <div class="block h-full ml-auto flex bg-emerald-600 hover:bg-emerald-500 transition-colors">
+                <a href="{% url 'login' %}"
+                    class="flex-1 flex justify-center items-center px-4 py-2 text-slate-200 font-semibold">
+                    Iniciar Sesión
+                </a>
+            </div>
         {% endif %}
     </nav>
 

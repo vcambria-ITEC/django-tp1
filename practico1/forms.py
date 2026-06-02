@@ -1,6 +1,7 @@
 from django import forms
 
-from .models import Clima
+from django.contrib.auth.forms import UserCreationForm
+from .models import Clima, UsuarioPersonalizado
 
 from django.contrib.auth import get_user_model
 
@@ -30,3 +31,7 @@ class FotoPerfilForm(forms.ModelForm):
                 'class': 'w-full text-sm text-stone-400 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-zinc-700 file:text-zinc-200 hover:file:bg-zinc-600 hover:cursor-pointer'
             }) 
         }
+class UsuarioPersonalizadoForm(UserCreationForm):
+    class Meta(UserCreationForm.Meta):
+        model = UsuarioPersonalizado
+        fields = UserCreationForm.Meta.fields
