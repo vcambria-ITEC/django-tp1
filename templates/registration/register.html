@@ -1,7 +1,7 @@
 {% extends 'practico1/base.html' %}
 {% load widget_tweaks %}
 
-{% block title %} Prode - Nueva Cuenta {% endblock %}
+{% block title %} Infoclima - Nueva Cuenta {% endblock %}
 
 {% block body %}
 <div class="w-full flex justify-center items-center">
@@ -27,7 +27,7 @@
                     {{form.username.label}}
                 </label>
                 {% render_field form.username class="w-full px-4 py-2.5 border border-zinc-500 rounded-xl focus:outline-none focus:ring-blue-700 transition duration-200" %}
-                {% if form.username_errors %}
+                {% if form.username.errors %}
                 <p class="text-black text-xs mt-1 font-medium">{{ form.username.errors.0 }}</p>
                 {% endif %}
             </div>
@@ -36,8 +36,17 @@
                     {{ form.password1.label }}
                 </label>
                 {% render_field form.password1 class="w-full px-4 py-2.5 border border-zinc-500 rounded-xl focus:outline-none focus:ring-blue-700 transition duration-200" %}
-                {% if form.password1_error_messages %}
-                <p class="text-black text-xs mt-1 font-medium">{{ form.password1.errors.0 }}</p>
+                {% if form.password1.errors %}
+                    <div class="text-red-200 text-sm mt-1 font-medium">
+                        {% for error in form.password1.errors %}
+                            <p>{{error}}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                {% if form.password1.help_text %}
+                    <div class="mt-2 text-xs text-white [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:space-y-1.5 leading-relaxed">
+                        {{ form.password1.help_text|safe }}
+                    </div>
                 {% endif %}
             </div>
             <div>
@@ -45,8 +54,12 @@
                     {{ form.password2.label }}
                 </label>
                 {% render_field form.password2 class="w-full px-4 py-2.5 border border-zinc-500 rounded-xl focus:outline-none focus:ring-blue-700 transition duration-200"%}
-                {% if form.password2_errors %}
-                <p class="text-black text-xs mt-1 font-medium">{{ form.password2.errors.0 }}</p>
+                {% if form.password2.errors %}
+                    <div class="text-red-200 text-sm mt-1 font-medium">
+                        {% for error in form.password2.errors %}
+                            <p>{{error}}</p>
+                        {% endfor %}
+                    </div>
                 {% endif %}
             </div>
         </div>

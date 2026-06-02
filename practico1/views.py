@@ -1,9 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
 
 from .models import Clima, Ciudad
-from .forms import ClimaForm
+from .forms import ClimaForm, UsuarioPersonalizadoForm
 
 def bienvenida(request):
     return render(request, 'practico1/index.html')
@@ -54,11 +53,11 @@ def eliminar_clima(request, id):
 
 def register(request):
     if request.method == 'POST':
-        form = UserCreationForm(request.POST)
+        form = UsuarioPersonalizadoForm(request.POST)
         if form.is_valid():
             user = form.save()
             login(request, user)
             return redirect('clima')
     else:
-        form = UserCreationForm()
+        form = UsuarioPersonalizadoForm()
     return render(request, 'registration/register.html', {"form":form})
